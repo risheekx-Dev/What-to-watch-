@@ -1,0 +1,5 @@
+.streamlit/secrets.toml
+movieenv/
+similarity.pkl
+__pycache__/
+.DS_Store
