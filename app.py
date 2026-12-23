@@ -1,5 +1,6 @@
 import streamlit as st
 import pickle
+import numpy as np
 import pandas as pd
 import requests
 
@@ -36,12 +37,10 @@ def fetch_poster(title, year):
 
 def recommend(movie):
     movie_index = movies[movies['title'] == movie].index[0]
-    distances = similarity[movie_index]
-    movies_list = sorted(list(enumerate(distances)), reverse=True, key=lambda x: x[1])[1:6]
 
     recommended_movies = []
-    for i in movies_list:
-        row = movies.iloc[i[0]]
+    for i in top_matches[movie_index]:
+        row = movies.iloc[i]
         recommended_movies.append((row.title, int(row.movie_id)))
     return recommended_movies
 
@@ -49,7 +48,7 @@ def recommend(movie):
 movie_dict = pickle.load(open('movie_dict.pkl', 'rb'))
 movies = pd.DataFrame(movie_dict).reset_index(drop=True)
 
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+top_matches = np.load('top_matches.npy')
 
 st.title("Movie recommender system")
 
