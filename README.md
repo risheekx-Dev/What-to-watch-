@@ -2,6 +2,8 @@
 
 A machine learning movie recommender. Pick a movie you like and it suggests 5 similar ones, with posters.
 
+**Live demo:** https://what-to-watch-risheek.streamlit.app/
+
 ## How it works
 
 1. **Data:** about 4,800 movies from the TMDB 5000 dataset.
